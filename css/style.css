@@ -443,6 +443,11 @@ ul, ol {
   transform: translateY(-8px) rotate(-45deg);
 }
 
+/* Hide mobile-only actions bar on desktop */
+.nav-mobile-actions {
+  display: none;
+}
+
 /* Mobile Nav */
 @media (max-width: 1024px) {
   /* Hide desktop-only controls, keep only hamburger */
@@ -527,11 +532,6 @@ ul, ol {
     padding: 0.6rem 1rem;
     font-size: 0.95rem;
   }
-}
-
-/* Hide mobile-only actions bar on desktop */
-.nav-mobile-actions {
-  display: none;
 }
 
 /* Footer */
