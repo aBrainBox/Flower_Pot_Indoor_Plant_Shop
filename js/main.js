@@ -11,42 +11,46 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // --- Theme Toggle ---
   const themeToggleBtn = document.getElementById('theme-toggle');
+  const themeToggleMobile = document.getElementById('theme-toggle-mobile');
   
   // Check for saved theme in localStorage
   const currentTheme = localStorage.getItem('theme') || 'light';
   document.documentElement.setAttribute('data-theme', currentTheme);
   
-  if (themeToggleBtn) {
-    themeToggleBtn.addEventListener('click', () => {
-      let theme = document.documentElement.getAttribute('data-theme');
-      if (theme === 'light') {
-        document.documentElement.setAttribute('data-theme', 'dark');
-        localStorage.setItem('theme', 'dark');
-      } else {
-        document.documentElement.setAttribute('data-theme', 'light');
-        localStorage.setItem('theme', 'light');
-      }
-    });
+  function toggleTheme() {
+    let theme = document.documentElement.getAttribute('data-theme');
+    if (theme === 'light') {
+      document.documentElement.setAttribute('data-theme', 'dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      document.documentElement.setAttribute('data-theme', 'light');
+      localStorage.setItem('theme', 'light');
+    }
   }
+
+  if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+  if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
 
   // --- RTL Toggle ---
   const rtlToggleBtn = document.getElementById('rtl-toggle');
+  const rtlToggleMobile = document.getElementById('rtl-toggle-mobile');
   
   const currentDir = localStorage.getItem('dir') || 'ltr';
   document.documentElement.setAttribute('dir', currentDir);
   
-  if (rtlToggleBtn) {
-    rtlToggleBtn.addEventListener('click', () => {
-      let dir = document.documentElement.getAttribute('dir');
-      if (dir === 'ltr') {
-        document.documentElement.setAttribute('dir', 'rtl');
-        localStorage.setItem('dir', 'rtl');
-      } else {
-        document.documentElement.setAttribute('dir', 'ltr');
-        localStorage.setItem('dir', 'ltr');
-      }
-    });
+  function toggleRtl() {
+    let dir = document.documentElement.getAttribute('dir');
+    if (dir === 'ltr') {
+      document.documentElement.setAttribute('dir', 'rtl');
+      localStorage.setItem('dir', 'rtl');
+    } else {
+      document.documentElement.setAttribute('dir', 'ltr');
+      localStorage.setItem('dir', 'ltr');
+    }
   }
+
+  if (rtlToggleBtn) rtlToggleBtn.addEventListener('click', toggleRtl);
+  if (rtlToggleMobile) rtlToggleMobile.addEventListener('click', toggleRtl);
 
   // --- Scroll Animations (Intersection Observer) ---
   const observerOptions = {
@@ -138,4 +142,45 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  // --- FAQ Accordion ---
+  const faqQuestions = document.querySelectorAll('.faq-question');
+  faqQuestions.forEach(question => {
+    question.addEventListener('click', () => {
+      const answer = question.nextElementSibling;
+      const icon = question.querySelector('.faq-icon');
+      
+      if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+        answer.style.maxHeight = '0px';
+        icon.style.transform = 'rotate(0deg)';
+      } else {
+        // Close all other answers first
+        document.querySelectorAll('.faq-answer').forEach(ans => ans.style.maxHeight = '0px');
+        document.querySelectorAll('.faq-icon').forEach(ic => ic.style.transform = 'rotate(0deg)');
+        
+        answer.style.maxHeight = answer.scrollHeight + 'px';
+        icon.style.transform = 'rotate(45deg)';
+      }
+    });
+  });
+
+  // --- Password Field Toggle Visibility ---
+  const passwordToggles = document.querySelectorAll('.password-toggle');
+  passwordToggles.forEach(toggle => {
+    toggle.addEventListener('click', () => {
+      const input = toggle.previousElementSibling;
+      const eyeOpen = toggle.querySelector('.eye-open');
+      const eyeClosed = toggle.querySelector('.eye-closed');
+      
+      if (input.type === 'password') {
+        input.type = 'text';
+        eyeOpen.style.display = 'none';
+        eyeClosed.style.display = 'block';
+      } else {
+        input.type = 'password';
+        eyeOpen.style.display = 'block';
+        eyeClosed.style.display = 'none';
+      }
+    });
+  });
 });
