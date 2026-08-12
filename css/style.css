@@ -419,12 +419,22 @@ ul, ol {
   border: none;
   cursor: pointer;
   padding: 0;
+  z-index: 1001;
 }
 .menu-toggle span {
   width: 100%;
   height: 2px;
   background-color: var(--text-primary);
-  transition: all 0.3s;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+.menu-toggle.active span:nth-child(1) {
+  transform: translateY(8px) rotate(45deg);
+}
+.menu-toggle.active span:nth-child(2) {
+  opacity: 0;
+}
+.menu-toggle.active span:nth-child(3) {
+  transform: translateY(-8px) rotate(-45deg);
 }
 
 /* Mobile Nav */
@@ -436,7 +446,7 @@ ul, ol {
   }
 
   .nav-links {
-    display: none;
+    display: flex;
     position: absolute;
     top: 80px;
     left: 0;
@@ -447,9 +457,17 @@ ul, ol {
     box-shadow: var(--shadow-md);
     gap: 1.5rem;
     border-bottom: 1px solid var(--border-color);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-15px);
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
+    pointer-events: none;
   }
   .nav-links.active {
-    display: flex;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    pointer-events: all;
   }
   .menu-toggle {
     display: flex;
@@ -475,10 +493,27 @@ ul, ol {
   .nav-mobile-actions {
     display: flex;
     align-items: center;
-    gap: 0.75rem;
+    gap: 1rem;
     padding-top: var(--spacing-md);
     border-top: 1px solid var(--border-color);
-    margin-top: 0.25rem;
+    margin-top: 0.5rem;
+  }
+  .nav-mobile-actions .icon-btn {
+    border: 1px solid var(--border-color);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border-radius: 50%;
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+  }
+  .nav-mobile-actions .icon-btn:hover {
+    background-color: var(--c-sage);
+    color: #fff;
+    border-color: var(--c-sage);
   }
   .nav-mobile-actions .btn-login {
     flex: 1;
