@@ -65,7 +65,7 @@
 
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -75,7 +75,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   transition: background-color var(--transition-normal), color var(--transition-normal);
-  overflow-x: hidden;
+  overflow-x: clip;
   width: 100%;
 }
 
@@ -264,24 +264,27 @@ ul, ol {
   letter-spacing: 0.03em;
   border-radius: var(--radius-sm);
   border: 1.5px solid var(--c-forest);
-  color: var(--c-forest);
-  background-color: transparent;
+  color: #fff;
+  background-color: var(--c-forest);
   cursor: pointer;
   transition: background-color var(--transition-fast), color var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast);
   white-space: nowrap;
 }
 .btn-login:hover {
-  background-color: var(--c-forest);
+  background-color: var(--c-sage);
+  border-color: var(--c-sage);
   color: #fff;
   transform: translateY(-1px);
   box-shadow: var(--shadow-sm);
 }
 [data-theme="dark"] .btn-login {
+  background-color: var(--c-sage);
   border-color: var(--c-sage);
-  color: var(--c-sage);
+  color: #121A15;
 }
 [data-theme="dark"] .btn-login:hover {
-  background-color: var(--c-sage);
+  background-color: #F7F5F0;
+  border-color: #F7F5F0;
   color: #121A15;
 }
 
